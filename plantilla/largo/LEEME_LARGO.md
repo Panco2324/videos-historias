@@ -50,3 +50,11 @@ Las rutas internas de los scripts apuntan a /home/claude/largo: crea esa carpeta
 - CRÉDITOS DE VOZ: cada `vidiq_voiceover_generate` redondea hacia arriba por cada 1.000 caracteres. Nueve llamadas de
   ~1.100 caracteres costaron 448 créditos (casi el doble). Usa UNA llamada con `scriptLines` (un elemento por capítulo):
   se cobra por el total combinado (~9.500 caracteres ≈ 280 créditos) y devuelve un audio por línea.
+
+## Lecciones del tercer largo (Anna Anderson, dic 2026)
+- `gen_largo_ejemplo_anna.py` es el generador completo (núcleo + componentes nuevos: camafeo, familia de 7 siluetas, canal SVG, mapa de Europa, mapa del Atlántico con barco que sigue la ruta, etiquetas de nombre, comparación de tarjetas, barra de juicio, tira de película, gatos, frasco de muestra, tumbas, bandas de ADN).
+- Clips cortos (< 14 s): se normalizan en «ida y vuelta» (clip + reverso) para duplicar su duración; con eso no hubo avisos de clip corto.
+- NO mandes `vidiq_voiceover_generate` en paralelo con otra llamada de prueba: un «PLACEHOLDER» costó 28 créditos.
+- El render lanzado con `nohup ... &` canceló el primer capítulo («render_cancelled_parent_exited»); los demás sí salieron. Lanza el render con `setsid nohup ... < /dev/null & disown`.
+- GSAP 3: para cambiar la clase usa `tl.set(el, {attr:{class:"..."}})` (no `className`).
+- Render en este servidor: ~7,1 veces la duración (10:50 → ~77 min) + 9 min de compresión (88,8 MB).
